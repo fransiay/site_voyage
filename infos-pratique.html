@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Infos pratiques</title>
+  <link rel="stylesheet" href="infos-pratique.css">
+</head>
+<body>
+    <div class="menu">
+<a href="voyage.html">Voyage</a>
+<a href="Destination.html">Destination</a>
+<a href="contact.html">Contact</a>
+    </div>
+
+  <div class="contenu">
+    <h1>Infos pratiques</h1>
+
+    <div class="faq">
+      <div class="question">
+        Faut-il un visa pour visiter le pays ?
+        <span class="triangle">▶</span>
+      </div>
+      <div class="reponse">
+        Oui, un visa est nécessaire pour la plupart des nationalités. Vérifiez les conditions sur le site de l’ambassade.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="question">
+        Quelle est la meilleure période pour partir ?
+        <span class="triangle">▶</span>
+      </div>
+      <div class="reponse">
+        De juin à septembre, pendant la saison sèche. Évitez la saison des pluies d’octobre à mars.
+      </div>
+    </div>
+
+    <div class="faq">
+      <div class="question">
+        Peut-on boire l’eau du robinet ?
+        <span class="triangle">▶</span>
+      </div>
+      <div class="reponse">
+        Il est recommandé de boire de l’eau en bouteille ou filtrée.
+      </div>
+    </div>
+  </div>
+
+  <script>
+   document.addEventListener('DOMContentLoaded', () => {
+  const blocsFAQ = document.querySelectorAll('.faq');
+
+  blocsFAQ.forEach(bloc => {
+    bloc.addEventListener('click', () => {
+      bloc.classList.toggle('active');
+    });
+  });
+});
+
+
+  </script>
+  <a href="infos-pratique.html"><button>Réserver</button></a>
+</body>
+</html>

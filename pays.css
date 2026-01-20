@@ -1,0 +1,62 @@
+body{
+ background-color: #f5f0ea; ;
+}
+.menu a {
+ text-decoration: none;
+ color: hsl(12, 61%, 42%);
+ margin: 5px;
+ font-size: 20px;
+}
+a:hover {
+  color: red; 
+}
+
+
+.pays .Congo img{
+   
+    border-radius: 20px;
+    background-color: blanchedalmond;
+  width: 250px;
+  } 
+.pays {
+    justify-content:space-between ;
+    display: flex;
+    gap: 30px;
+}
+#autre img{
+    transition: all 0.3s;
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+    object-fit: cover;
+}
+
+.pays .France img{
+    
+    border-radius: 20px;
+    background-color: blanchedalmond;
+    width: 250px;
+    
+ 
+}
+
+
+
+.pays .Londres img{
+    
+    border-radius: 20px;
+    background-color: blanchedalmond;
+    width: 250px;
+    transition: all 0.3s;
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+    }
+.pays .Gabon img{
+    
+    border-radius: 20px;
+    background-color: blanchedalmond;
+    width: 250px;
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+    object-fit: cover; 
+}
+

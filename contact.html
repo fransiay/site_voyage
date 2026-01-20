@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Fiche de Contact</title>
+  <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+ <div class="menu">
+   <a href="voyage.html">voyage</a>
+   <a href="Destination.html">Destinations</a>
+   <a href="Photos.html">Photos</a>
+   <a href="Infos-pratique.html">Infos</a>
+ </div>
+
+  <div class="formulaire">
+    <h2> Contact</h2>
+    <form id="contactForm">
+      <label for="name">Nom :</label>
+      <input type="text" id="name" name="name" required><br>
+
+       <label for="name"> Prénom:</label><br>
+      <input type="text" id="name" name="name" required><br>
+
+        <label for="name">Destination:</label><br>
+      <input type="text" id="name" name="name" required><br>
+
+      <label for="email">Email :</label><br>
+      <input type="email" id="email" name="email" required><br>
+
+      <label for="message">Message :</label><br>
+      <textarea id="message" name="message" rows="4" required></textarea><br>
+
+      <button type="submit">Envoyer</button>
+      
+    </form>
+  </div>
+
+  <script >
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Empêche la page de se recharger
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const confirmation = document.getElementById("confirmation");
+
+      if (name === "" || email === "" || message === "") {
+        confirmation.textContent = "Merci de remplir tous les champs.";
+        confirmation.style.color = "red";
+      } else {
+        confirmation.textContent = " Merci pour votre inscription, " + name + " !";
+        confirmation.style.color = "green";
+        this.reset(); 
+      }
+    });
+
+    </script>
+</body>
+</html>

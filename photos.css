@@ -1,0 +1,73 @@
+.block1{
+    display: block;
+    height: 130px;
+   
+}
+.menu a{
+  text-decoration: none;
+ color: hsl(12, 61%, 42%);
+ margin: 5px;
+}
+
+a:hover {
+  color: red; 
+}
+
+.Photos{
+    
+    background-color: hsl(12, 90%, 85%);
+    width: 500px;
+    height: 100px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    top: 7%;
+    left: 70%;
+    border-radius: 0 0 20px 20px;
+    align-items: center;
+   
+    
+    
+}
+.endroit{
+    display: flex;
+    text-align: center;
+    justify-content: space-around;
+   
+}
+.Photos .endroit p{
+    color: white;
+}
+
+.Photos .endroit img{
+    cursor: pointer;
+    width: 50px; /* Largeur de l'image */
+      height: 50px; /* Hauteur égale à la largeur */
+      border-radius: 50%; /* Transforme l'image en cercle */
+      object-fit: cover; /* Ajuste l'image pour remplir le cercle */
+}
+#section {
+    padding: 20px;
+    gap: 10px;
+    border-radius: 20px;
+    background-color:  hsl(12, 74%, 85%);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+#section img{
+    
+    object-fit: cover; /* Ajuste l'image pour remplir  */
+    max-width: 20%;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+#section img:hover{
+    
+    object-fit: cover; 
+    max-width: 22%;
+    border-radius: 20px;
+    transform: translateY(-3px);
+  box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+}

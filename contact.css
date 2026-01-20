@@ -1,0 +1,80 @@
+ *{
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(110deg, #d7f3f9, hsl(15, 5%, 83%));
+  padding: 50px;
+  margin: 0;
+  background-color:#fff;
+}
+
+.menu a{
+ text-decoration: none;
+ color: black;
+ margin: 5px;
+}
+a:hover {
+  color: red; 
+}
+     
+.formulaire {
+  background-color:  rgb(242, 106, 53);
+  max-width: 500px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+  h2 {
+  text-align: center;
+  color: black;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  padding: 4px 6px;
+  font-size: 13px;
+
+}
+
+
+input, select {
+  width: 100%;
+  padding: 6px 8px; /* pour reduire la taille des blocs */
+  margin-top: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px; 
+  transition: all 0.3s ease;
+}
+
+     input:focus, textarea:focus {
+      border-color:rgb(242, 106, 53);
+      box-shadow: 0 0 5px #ccc;     /* le petit font blanc sur le coté du formulaire */
+      outline: none;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background-color:rgb(242, 106, 53);
+      color: black;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color:rgb(242, 106, 53);
+    }
+
+    #confirmation {
+  text-align: center;
+  color: rgb(242, 106, 53);
+  margin-top: 20px;
+  font-weight: bold;
+   }

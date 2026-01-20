@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="destination.css">
+    <title>Destinations</title>
+<style>         
+.heart #line {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+  stroke-miterlimit: 4;
+  stroke-opacity: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dash 5s linear infinite;
+}
+.heart #point {
+ fill:none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin:round;
+  stroke-miterlimit: 1;
+  stroke-opacity: 1;
+  stroke-dasharray: 0.0001, 0.9999;
+  stroke-dashoffset: 1;
+  animation: dash 5s linear infinite;
+}
+@keyframes dash {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  80% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+</style>
+</head>
+<body>
+        <div class="head">
+            <div class="menu">
+
+                <a href="voyage.html">Voyage</a>
+                <a href="Photos.html">Photos</a>
+                <a href="Infos-pratique.html">Infos</a>
+                <a href="contact.html">Conctat</a>
+            </div>
+            
+            <a href="contact.html"><button>Réserver</button></a>
+        </div>
+<svg
+  class="heart"
+  viewBox="-5 -5 278 56"
+  version="1.1"
+  id="svg5"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <filter>
+    <feGaussianBlur stdDeviation="1.6"></feGaussianBlur>
+  </filter>
+  <g transform="translate(29.1 -127.42)" id="layer1">
+    <path
+      pathLength="1"
+      d="M-28.73 167.2c26.43 9.21 68.46-9.46 85.45-12.03 18.45-2.78 32.82 4.86 28.75 9.83-3.82 4.66-25.77-21.18-14.81-31.5 9.54-8.98 17.64 10.64 16.42 17.06-1.51-6.2 2.95-26.6 14.74-22.11 11.7 4.46-4.33 49.03-15.44 44.08-6.97-3.1 15.44-16.26 26.1-16 23.03.56 55.6 27.51 126.63 3.36"
+      id="line"
+    ></path>
+  </g>
+  <g transform="translate(29.1 -127.42)" id="layer2">
+    <path
+      pathLength="1"
+      d="M-28.73 167.2c26.43 9.21 68.46-9.46 85.45-12.03 18.45-2.78 32.82 4.86 28.75 9.83-3.82 4.66-25.77-21.18-14.81-31.5 9.54-8.98 17.64 10.64 16.42 17.06-1.51-6.2 2.95-26.6 14.74-22.11 11.7 4.46-4.33 49.03-15.44 44.08-6.97-3.1 15.44-16.26 26.1-16 23.03.56 55.6 27.51 126.63 3.36"
+      id="point"
+      filter="url(#blur)"
+    ></path>
+  </g>
+</svg>
+        
+    <h1>Toutes nos Cités des Voyageurs</h1>
+  <p class="description">
+    Ouvertes du lundi au samedi de 10h à 18h. Nos conseillers sont également joignables par téléphone ou en visio sur rendez-vous du lundi au samedi de 9h à 19h.
+  </p>
+
+  <div class="villes">
+    <a href="https://media.istockphoto.com/id/2151954540/fr/photo/view-of-paris-with-eiffel-tower.jpg?s=612x612&w=is&k=20&c=1_ajtUI77qDiEu7FKQwoj2_8XPLNoZHju7jUHvfki5w="><button >🗼Paris</button></a>
+    <a href="https://media.istockphoto.com/id/1876784394/fr/photo/temple-dulun-danu-beratan-temple-flottant-bedugul-bali.jpg?s=2048x2048&w=is&k=20&c=TBGYNDCgHYmRgR6IVlaMTPyk_UMguHoZuNY2eQLNLjA="><button>🌺Bali,</button></a>
+    <a href="https://www.allibert-trekking.com/iconographie/35/PL1_patagonie-terre-de-feu.jpg"><button>🏔️Patagonie</button></a>
+    <a href=https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPnaVQSVSJKD0cm9UUfgGuBeH4lroi2zIF1A&s></a> <button>❄️Laponie</button>
+    <a href="https://encrypted-tbn0.gstaticcomimagesq=tbn:ANd9GcR52h2NkcMZbz6vxw5"><button>🌊Amalfi</button></a> 
+    <a href="https://photos.altai-travel.com/1920x1040reveillon-en-islande-evenfh-235jpg"><button>🌌Islande</button></a>
+   
+    <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAsN223Dv9vJuWN9V89q0cw0TSnJd08B7GBg&s"> <button>🏯Kyoto</button></a>
+    <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlLQFshpg0JdpD_J6bpAbaGYNWQn35noAHiA&s"><button>🌵Arizona</button></a>
+    <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSUc3Tda7m7XYp4gAaHziYQUWLpu-dLfCN3Q&s"><button>🦓Tanzanie</button></a>
+    <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPDL3sjXKHBPnO2SyWOWZYoQq5FmjkhTXtXw&s "> <button>🌿Brazzaville</button></a>
+  </div>
+
+  <div class="carte">
+    <div class="carte-texte">
+      <h2>Fabuleuses Déstinations</h2>
+      <p><strong>Tél :</strong> 01 00 00 00</p>
+      <a href="infos-pratique.html"><button>En savoir plus</button></a>
+    </div>
+    <div class="carte-image">
+      <img src="C:\Users\user\Downloads\cites-agence.jpg">
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener("load", function () {
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("main-content").style.display = "block";
+    });
+  </script>
+</body>
+</html>
