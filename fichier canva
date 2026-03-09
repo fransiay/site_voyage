@@ -1,0 +1,1431 @@
+<!doctype html>
+<html lang="fr" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelHub - Réservations Voyage</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           STYLES GLOBAUX - Base et Layout                                      ║ */
+    /* ║           Configuration des éléments de base de la page                         ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background: #ffffff;
+    }
+    * { font-family: 'Outfit', sans-serif; }
+    .app-wrapper {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: #ffffff;
+    }
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           ENTÊTE DE NAVIGATION - Barre sticky en haut                          ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    .nav-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           BARRE DE RECHERCHE - Formulaire de recherche principal               ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    .search-bar-container {
+      background: linear-gradient(135deg, #1E88E5 0%, #00BCD4 100%);
+      padding: 2rem 1rem;
+      margin-bottom: 3rem;
+    }
+    .search-form {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(30, 136, 229, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1024px) {
+      .search-form {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .search-form {
+        grid-template-columns: 1fr;
+      }
+    }
+    .search-input {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .search-input label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #222;
+    }
+    .search-input input, .search-input select {
+      border: 1px solid #ddd;
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    .search-input input:focus, .search-input select:focus {
+      outline: none;
+      border-color: #1E88E5;
+      box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+    }
+    .search-btn {
+      background: linear-gradient(135deg, #1E88E5 0%, #00BCD4 100%);
+      color: white;
+      border: none;
+      border-radius: 0.75rem;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      align-self: flex-end;
+      box-shadow: 0 2px 8px rgba(30, 136, 229, 0.3);
+    }
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 136, 229, 0.4);
+    }
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           CARTES DE DESTINATION - Affichage des destinations                   ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    .destination-card {
+      background: white;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .destination-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .destination-image {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, #1E88E5 0%, #00BCD4 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .destination-image svg {
+      width: 80px;
+      height: 80px;
+      opacity: 0.3;
+    }
+    .destination-image .badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: #FF6B6B;
+      color: white;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .destination-info {
+      padding: 1rem;
+    }
+    .destination-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 0.25rem;
+    }
+    .destination-location {
+      font-size: 0.875rem;
+      color: #666;
+      margin-bottom: 0.75rem;
+    }
+    .destination-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .destination-rating .stars {
+      color: #FFC107;
+      font-size: 0.875rem;
+    }
+    .destination-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1E88E5;
+      margin-bottom: 0.25rem;
+    }
+    .destination-price-desc {
+      font-size: 0.75rem;
+      color: #999;
+    }
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           GESTION DES PAGES - Affichage/Masquage des sections                  ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           FORMULAIRES - Styles des champs et boutons                           ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border-radius: 0.5rem;
+      background: white;
+      border: 1.5px solid #ddd;
+      color: #222;
+      transition: all 0.2s ease;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #1E88E5;
+      box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #222;
+    }
+    .form-error {
+      color: #FF6B6B;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           BOUTONS - Styles des boutons d'action                                ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    .btn-primary {
+      background: linear-gradient(135deg, #1E88E5 0%, #00BCD4 100%);
+      color: white;
+      border: none;
+      border-radius: 0.75rem;
+      padding: 1rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(30, 136, 229, 0.4);
+    }
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           TITRES ET FILTRES - Styles typographiques                            ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 2rem;
+    }
+    .filter-tags {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    .filter-tag {
+      padding: 0.75rem 1.25rem;
+      border: 1px solid #ddd;
+      border-radius: 2rem;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-weight: 500;
+      color: #666;
+    }
+    .filter-tag:hover, .filter-tag.active {
+      border-color: #1E88E5;
+      background: #f0f8ff;
+      color: #1E88E5;
+    }
+  </style>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper"><!-- Navigation -->
+   <header class="nav-header">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+     <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+      <svg class="w-8 h-8 text-blue-600" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+      </svg><span class="font-bold text-xl text-gray-800">TravelHub</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8"><a href="javascript:void(0)" onclick="showPage('home')" class="text-gray-700 hover:text-blue-600 font-500 transition-colors">Accueil</a> <a href="javascript:void(0)" onclick="showPage('destinations')" class="text-gray-700 hover:text-blue-600 font-500 transition-colors">Destinations</a> <a href="javascript:void(0)" onclick="showPage('stays')" class="text-gray-700 hover:text-blue-600 font-500 transition-colors">Séjours</a>
+     </div>
+     <div class="flex items-center gap-3"><button class="hidden sm:block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">Se connecter</button> <button onclick="showPage('contact')" class="btn-primary px-4 py-2 text-sm md:px-6 md:py-2.5">Réserver</button>
+     </div>
+    </nav>
+   </header><!-- HOME PAGE -->
+   <div id="home" class="page active">
+    <div class="search-bar-container">
+     <h1 id="search_heading" class="text-white text-2xl md:text-3xl font-bold mb-6 text-center">Où souhaitez-vous partir ?</h1>
+     <form class="search-form" onsubmit="handleSearch(event)">
+      <div class="search-input"><label>Destination</label> <input type="text" placeholder="Paris, Bali, Tokyo...">
+      </div>
+      <div class="search-input"><label>Arrivée</label> <input type="date">
+      </div>
+      <div class="search-input"><label>Départ</label> <input type="date">
+      </div><button type="submit" class="search-btn">Rechercher</button>
+     </form>
+    </div>
+   </div><!-- DESTINATIONS PAGE -->
+   <div id="destinations" class="page">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+     <h2 id="featured_title" class="section-title">Destinations en vedette</h2><!-- Filter Tags -->
+     <div class="filter-tags"><button class="filter-tag active">Tous</button> <button class="filter-tag">Plage</button> <button class="filter-tag">Montagne</button> <button class="filter-tag">Ville</button> <button class="filter-tag">Aventure</button> <button class="filter-tag">Culture</button>
+     </div><!-- Destination Cards Grid -->
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Card 1 -->
+      <div class="destination-card">
+       <div class="destination-image">
+        <svg fill="currentColor" viewbox="0 0 24 24" class="text-white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+        </svg><span class="badge">-30%</span>
+       </div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Maldives
+        </div>
+        <div class="destination-location">
+         Archipel tropical
+        </div>
+        <div class="destination-rating"><span class="stars">★★★★★</span> <span style="color: #999; font-size: 0.875rem;">(512 avis)</span>
+        </div>
+        <div class="destination-price">
+         1 299 €
+        </div>
+        <div class="destination-price-desc">
+         par personne
+        </div>
+       </div>
+      </div><!-- Card 2 -->
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);">
+        <svg fill="currentColor" viewbox="0 0 24 24" class="text-white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+        </svg><span class="badge">POPULAIRE</span>
+       </div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Japon
+        </div>
+        <div class="destination-location">
+         Tokyo &amp; Kyoto
+        </div>
+        <div class="destination-rating"><span class="stars">★★★★★</span> <span style="color: #999; font-size: 0.875rem;">(748 avis)</span>
+        </div>
+        <div class="destination-price">
+         1 899 €
+        </div>
+        <div class="destination-price-desc">
+         par personne
+        </div>
+       </div>
+      </div><!-- Card 3 -->
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);">
+        <svg fill="currentColor" viewbox="0 0 24 24" class="text-white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+        </svg><span class="badge">NOUVEAU</span>
+       </div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Nouvelle-Zélande
+        </div>
+        <div class="destination-location">
+         Aventure &amp; Nature
+        </div>
+        <div class="destination-rating"><span class="stars">★★★★★</span> <span style="color: #999; font-size: 0.875rem;">(421 avis)</span>
+        </div>
+        <div class="destination-price">
+         2 199 €
+        </div>
+        <div class="destination-price-desc">
+         par personne
+        </div>
+       </div>
+      </div><!-- Card 4 -->
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);">
+        <svg fill="currentColor" viewbox="0 0 24 24" class="text-white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+        </svg>
+       </div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Thaïlande
+        </div>
+        <div class="destination-location">
+         Îles &amp; Temples
+        </div>
+        <div class="destination-rating"><span class="stars">★★★★☆</span> <span style="color: #999; font-size: 0.875rem;">(639 avis)</span>
+        </div>
+        <div class="destination-price">
+         899 €
+        </div>
+        <div class="destination-price-desc">
+         par personne
+        </div>
+       </div>
+      </div><!-- Card 5 -->
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #FA8BFF 0%, #2BD2FF 100%);">
+        <svg fill="currentColor" viewbox="0 0 24 24" class="text-white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+        </svg>
+       </div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Bali
+        </div>
+        <div class="destination-location">
+         Paradise Island
+        </div>
+        <div class="destination-rating"><span class="stars">★★★★★</span> <span style="color: #999; font-size: 0.875rem;">(892 avis)</span>
+        </div>
+        <div class="destination-price">
+         799 €
+        </div>
+        <div class="destination-price-desc">
+         par personne
+        </div>
+       </div>
+      </div><!-- Card 6 -->
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #FFD89B 0%, #19547B 100%);">
+        <svg fill="currentColor" viewbox="0 0 24 24" class="text-white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+        </svg>
+       </div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Égypte
+        </div>
+        <div class="destination-location">
+         Pharaons &amp; Nil
+        </div>
+        <div class="destination-rating"><span class="stars">★★★★☆</span> <span style="color: #999; font-size: 0.875rem;">(334 avis)</span>
+        </div>
+        <div class="destination-price">
+         1 099 €
+        </div>
+        <div class="destination-price-desc">
+         par personne
+        </div>
+       </div>
+      </div><!-- Card 7 -->
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <svg fill="currentColor" viewbox="0 0 24 24" class="text-white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+        </svg>
+       </div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Italie
+        </div>
+        <div class="destination-location">
+         Rome &amp; Amalfi
+        </div>
+        <div class="destination-rating"><span class="stars">★★★★★</span> <span style="color: #999; font-size: 0.875rem;">(1205 avis)</span>
+        </div>
+        <div class="destination-price">
+         1 599 €
+        </div>
+        <div class="destination-price-desc">
+         par personne
+        </div>
+       </div>
+      </div><!-- Card 8 -->
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <svg fill="currentColor" viewbox="0 0 24 24" class="text-white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+        </svg>
+       </div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Canada
+        </div>
+        <div class="destination-location">
+         Chutes Niagara
+        </div>
+        <div class="destination-rating"><span class="stars">★★★★★</span> <span style="color: #999; font-size: 0.875rem;">(567 avis)</span>
+        </div>
+        <div class="destination-price">
+         1 399 €
+        </div>
+        <div class="destination-price-desc">
+         par personne
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- STAYS PAGE -->
+   <div id="stays" class="page">
+    <div class="max-w-7xl mx-auto px-4 py-24">
+     <h2 class="section-title">Séjours Populaires</h2>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #1E88E5 0%, #00BCD4 100%);"></div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Hôtel Bord de Mer
+        </div>
+        <div class="destination-location">
+         Maldives
+        </div>
+        <div class="destination-price">
+         599 €
+        </div>
+        <div class="destination-price-desc">
+         par nuit
+        </div>
+       </div>
+      </div>
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);"></div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Resort Montagne
+        </div>
+        <div class="destination-location">
+         Japon
+        </div>
+        <div class="destination-price">
+         399 €
+        </div>
+        <div class="destination-price-desc">
+         par nuit
+        </div>
+       </div>
+      </div>
+      <div class="destination-card">
+       <div class="destination-image" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);"></div>
+       <div class="destination-info">
+        <div class="destination-title">
+         Villa Privée
+        </div>
+        <div class="destination-location">
+         Nouvelle-Zélande
+        </div>
+        <div class="destination-price">
+         799 €
+        </div>
+        <div class="destination-price-desc">
+         par nuit
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- CONTACT PAGE -->
+   <div id="contact" class="page">
+    <div class="max-w-2xl mx-auto px-4 py-24">
+     <h2 class="section-title">Réservez votre voyage</h2>
+     <div style="background: white; border-radius: 1rem; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #f0f0f0;">
+      <form id="contact-form" class="space-y-6">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="form-group"><label for="name" class="form-label">Nom complet</label> <input type="text" id="name" name="name" required class="form-input" placeholder="Jean Dupont">
+         <div class="form-error" id="name-error"></div>
+        </div>
+        <div class="form-group"><label for="email" class="form-label">Email</label> <input type="email" id="email" name="email" required class="form-input" placeholder="votre@email.com">
+         <div class="form-error" id="email-error"></div>
+        </div>
+       </div>
+       <div class="form-group"><label for="phone" class="form-label">Téléphone</label> <input type="tel" id="phone" name="phone" class="form-input" placeholder="+33 6 12 34 56 78">
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="form-group"><label for="destination" class="form-label">Destination souhaitée</label> <select id="destination" name="destination" required class="form-input"> <option value="">Sélectionnez une destination</option> <option value="maldives">Maldives - 1299€</option> <option value="japon">Japon - 1899€</option> <option value="nz">Nouvelle-Zélande - 2199€</option> <option value="thailande">Thaïlande - 899€</option> </select>
+        </div>
+        <div class="form-group"><label for="travelers" class="form-label">Nombre de voyageurs</label> <input type="number" id="travelers" name="travelers" min="1" max="10" value="1" class="form-input">
+        </div>
+       </div>
+       <div class="form-group"><label for="message" class="form-label">Message additionnel</label> <textarea id="message" name="message" rows="4" class="form-input resize-none" placeholder="Vos attentes, préférences..."></textarea>
+       </div>
+       <div class="flex items-center gap-3"><input type="checkbox" id="terms" name="terms" required class="w-4 h-4"> <label for="terms" class="text-sm text-gray-600">J'accepte les conditions générales</label>
+       </div><button type="submit" class="btn-primary w-full py-4 rounded-lg text-lg font-semibold">Envoyer ma demande</button>
+      </form>
+      <div id="form-success" class="hidden text-center py-8">
+       <div style="font-size: 3rem; margin-bottom: 1rem;">
+        ✈️
+       </div>
+       <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: #222;">Demande envoyée !</h3>
+       <p style="color: #666; margin-bottom: 1.5rem;">Nous vous répondrons dans les 24 heures.</p><button onclick="showPage('home')" class="btn-primary">Retour à l'accueil</button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer style="background: #f8f8f8; border-top: 1px solid #e5e5e5; padding: 3rem 1rem 1rem; margin-top: 4rem;">
+    <div class="max-w-7xl mx-auto">
+     <div style="text-align: center; color: #666; font-size: 0.875rem;">
+      <p>© 2024 TravelHub. Tous droits réservés.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           CONFIGURATION - Défaut et état de l'application                       ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    const defaultConfig = {
+      search_heading: "Où souhaitez-vous partir ?",
+      featured_title: "Destinations en vedette"
+    };
+
+    let config = { ...defaultConfig };
+
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           NAVIGATION - Gestion du changement de pages                          ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    function showPage(pageName) {
+      // Masquer toutes les pages
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      // Afficher la page sélectionnée
+      document.getElementById(pageName).classList.add('active');
+      // Scroller vers le haut avec animation douce
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Gestion de la recherche
+    function handleSearch(event) {
+      event.preventDefault();
+      showPage('destinations');
+    }
+
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           FORMULAIRE DE CONTACT - Validation et soumission                     ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Réinitialiser les erreurs
+      let isValid = true;
+      document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+
+      // Valider le nom
+      const name = document.getElementById('name').value.trim();
+      if (!name) {
+        document.getElementById('name-error').textContent = 'Le nom est requis';
+        isValid = false;
+      }
+
+      // Valider l'email
+      const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        document.getElementById('email-error').textContent = 'Email invalide';
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      // Afficher le message de succès
+      contactForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+      
+      // Rétablir le formulaire après 4 secondes
+      setTimeout(() => {
+        contactForm.classList.remove('hidden');
+        formSuccess.classList.add('hidden');
+        contactForm.reset();
+      }, 4000);
+    });
+
+    /* ╔════════════════════════════════════════════════════════════════════════════════╗ */
+    /* ║           ELEMENT SDK - Gestion des modifications de configuration             ║ */
+    /* ║           Permet à Canva d'éditer le contenu dynamiquement                     ║ */
+    /* ╚════════════════════════════════════════════════════════════════════════════════╝ */
+    async function onConfigChange(newConfig) {
+      config = { ...config, ...newConfig };
+      
+      // Mettre à jour le titre de recherche
+      const searchHeading = document.getElementById('search_heading');
+      if (searchHeading) {
+        searchHeading.textContent = config.search_heading || defaultConfig.search_heading;
+      }
+      
+      // Mettre à jour le titre des destinations en vedette
+      const featuredTitle = document.getElementById('featured_title');
+      if (featuredTitle) {
+        featuredTitle.textContent = config.featured_title || defaultConfig.featured_title;
+      }
+    }
+
+    // Définir les capacités de personnalisation
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    // Mapper les valeurs d'édition du panneau
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["search_heading", config.search_heading || defaultConfig.search_heading],
+        ["featured_title", config.featured_title || defaultConfig.featured_title]
+      ]);
+    }
+
+    // Initialiser l'Element SDK pour Canva
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelHub - Réservations Voyage</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       STYLES GLOBAUX - Base et Layout
+       ======================================== */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Outfit', sans-serif;
+      background: #ffffff;
+    }
+    * {
+      font-family: 'Outfit', sans-serif;
+    }
+    .app-wrapper {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: #ffffff;
+    }
+    .nav-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .search-bar-container {
+      background: linear-gradient(135deg, #1E88E5 0%, #00BCD4 100%);
+      padding: 2rem 1rem;
+      margin-bottom: 3rem;
+    }
+    .search-form {
+      background: white;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(30, 136, 229, 0.15);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1024px) {
+      .search-form {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .search-form {
+        grid-template-columns: 1fr;
+      }
+    }
+    .search-input {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .search-input label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #222;
+    }
+    .search-input input, .search-input select {
+      border: 1px solid #ddd;
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    .search-input input:focus, .search-input select:focus {
+      outline: none;
+      border-color: #1E88E5;
+      box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+    }
+    .search-btn {
+      background: linear-gradient(135deg, #1E88E5 0%, #00BCD4 100%);
+      color: white;
+      border: none;
+      border-radius: 0.75rem;
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      align-self: flex-end;
+      box-shadow: 0 2px 8px rgba(30, 136, 229, 0.3);
+    }
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 136, 229, 0.4);
+    }
+    .destination-card {
+      background: white;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .destination-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .destination-image {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, #1E88E5 0%, #00BCD4 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .destination-image svg {
+      width: 80px;
+      height: 80px;
+      opacity: 0.3;
+    }
+    .destination-image .badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: #FF6B6B;
+      color: white;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .destination-info {
+      padding: 1rem;
+    }
+    .destination-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 0.25rem;
+    }
+    .destination-location {
+      font-size: 0.875rem;
+      color: #666;
+      margin-bottom: 0.75rem;
+    }
+    .destination-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .destination-rating .stars {
+      color: #FFC107;
+      font-size: 0.875rem;
+    }
+    .destination-price {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1E88E5;
+      margin-bottom: 0.25rem;
+    }
+    .destination-price-desc {
+      font-size: 0.75rem;
+      color: #999;
+    }
+    .page {
+      display: none;
+    }
+    .page.active {
+      display: block;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-input {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border-radius: 0.5rem;
+      background: white;
+      border: 1.5px solid #ddd;
+      color: #222;
+      transition: all 0.2s ease;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: #1E88E5;
+      box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.1);
+    }
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: #222;
+    }
+    .form-error {
+      color: #FF6B6B;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1E88E5 0%, #00BCD4 100%);
+      color: white;
+      border: none;
+      border-radius: 0.75rem;
+      padding: 1rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(30, 136, 229, 0.4);
+    }
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 2rem;
+    }
+    .filter-tags {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      margin-bottom: 2rem;
+    }
+    .filter-tag {
+      padding: 0.75rem 1.25rem;
+      border: 1px solid #ddd;
+      border-radius: 2rem;
+      background: white;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-weight: 500;
+      color: #666;
+    }
+    .filter-tag:hover, .filter-tag.active {
+      border-color: #1E88E5;
+      background: #f0f8ff;
+      color: #1E88E5;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <div class="app-wrapper"><!-- Navigation -->
+   <header class="nav-header">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+     <div class="flex items-center gap-2 cursor-pointer" onclick="showPage('home')">
+      <svg class="w-8 h-8 text-blue-600" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+      </svg><span class="font-bold text-xl text-gray-800">TravelHub</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8"><a href="javascript:void(0)" onclick="showPage('home')" class="text-gray-700 hover:text-blue-600 font-500 transition-colors">Accueil</a> <a href="javascript:void(0)" onclick="showPage('stays')" class="text-gray-700 hover:text-blue-600 font-500 transition-colors">Séjours</a> <a href="javascript:void(0)" onclick="showPage('experiences')" class="text-gray-700 hover:text-blue-600 font-500 transition-colors">Expériences</a>
+     </div>
+     <div class="flex items-center gap-3"><button class="hidden sm:block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">Se connecter</button> <button onclick="showPage('contact')" class="btn-primary px-4 py-2 text-sm md:px-6 md:py-2.5">Réserver</button>
+     </div>
+    </nav>
+   </header><!-- HOME PAGE -->
+   <div id="home" class="page active">
+    <section class="relative min-h-screen flex items-center justify-center px-4 pt-20 overflow-hidden">
+     <div class="absolute top-20 left-10 w-20 h-20 rounded-full bg-cyan-400/40 blur-2xl floating"></div>
+     <div class="absolute bottom-20 right-10 w-32 h-32 rounded-full bg-yellow-300/30 blur-2xl floating" style="animation-delay: 1s;"></div>
+     <div class="absolute top-1/3 right-1/4 w-16 h-16 rounded-full bg-blue-400/30 blur-xl floating" style="animation-delay: 2s;"></div>
+     <div class="max-w-6xl mx-auto text-center z-10">
+      <div class="fade-up"><span class="inline-block px-4 py-2 rounded-full glass-card text-sm mb-6" style="font-family: 'Raleway', sans-serif;"> 🌍 Explorez le monde avec nous </span>
+      </div>
+      <h1 id="hero-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight fade-up stagger-1" style="font-family: 'Playfair Display', serif;">Vivez votre voyage de<br><span class="text-gradient">rêve à travers</span><br>
+        le monde</h1>
+      <p id="hero-subtitle" class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto mb-10 fade-up stagger-2" style="font-family: 'Raleway', sans-serif;">Voyager transforme, révèle, et parfois même redéfinit qui nous sommes. Embarquez avec nous dans cette aventure où chaque destination promet une histoire nouvelle.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center fade-up stagger-3"><button onclick="showPage('destinations')" class="btn-primary px-8 py-4 rounded-full text-lg font-semibold" style="font-family: 'Raleway', sans-serif;"> Commencer l'aventure </button> <button onclick="showPage('destinations')" class="glass-card px-8 py-4 rounded-full text-lg font-semibold hover:bg-white/20 transition-all" style="font-family: 'Raleway', sans-serif;"> Voir les destinations </button>
+      </div>
+     </div>
+    </section>
+    <section class="py-20 px-4" style="background-color: rgba(0, 188, 212, 0.1);">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+       <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">L'esprit de <span class="text-gradient">Voyage</span></h2>
+       <p class="text-gray-400 text-lg" style="font-family: 'Raleway', sans-serif;">Les fondamentaux de chaque aventure</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+       <div class="glass-card rounded-2xl p-6 text-center hover:bg-white/10 transition-all duration-300 group">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-500/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2" style="font-family: 'Playfair Display', serif;">Assurance Dédiée</h3>
+        <p class="text-gray-400 text-sm" style="font-family: 'Raleway', sans-serif;">Protection complète pour voyager l'esprit tranquille</p>
+       </div>
+       <div class="glass-card rounded-2xl p-6 text-center hover:bg-white/10 transition-all duration-300 group">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-cyan-400/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0110.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2" style="font-family: 'Playfair Display', serif;">Guides Locaux</h3>
+        <p class="text-gray-400 text-sm" style="font-family: 'Raleway', sans-serif;">Experts passionnés pour des expériences authentiques</p>
+       </div>
+       <div class="glass-card rounded-2xl p-6 text-center hover:bg-white/10 transition-all duration-300 group">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-400/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2" style="font-family: 'Playfair Display', serif;">Meilleurs Prix</h3>
+        <p class="text-gray-400 text-sm" style="font-family: 'Raleway', sans-serif;">Tarifs négociés et garantie du prix le plus bas</p>
+       </div>
+       <div class="glass-card rounded-2xl p-6 text-center hover:bg-white/10 transition-all duration-300 group">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-teal-400/30 flex items-center justify-center group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-teal-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+         </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2" style="font-family: 'Playfair Display', serif;">Support 24/7</h3>
+        <p class="text-gray-400 text-sm" style="font-family: 'Raleway', sans-serif;">Assistance continue pendant tout votre voyage</p>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- DESTINATIONS PAGE -->
+   <div id="destinations" class="page">
+    <section class="pt-24 pb-20 px-4">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+       <h2 id="destinations-title" class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Nos Destinations <span class="text-gradient">Phares</span></h2>
+       <p class="text-gray-400 text-lg" style="font-family: 'Raleway', sans-serif;">Découvrez nos voyages les plus populaires</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+       <div class="destination-card rounded-2xl overflow-hidden bg-slate-800/50 group cursor-pointer">
+        <div class="relative h-64 bg-gradient-to-br from-indigo-600 to-blue-800 overflow-hidden">
+         <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-24 h-24 text-white/30" fill="currentColor" viewbox="0 0 24 24">
+           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+          </svg>
+         </div>
+         <div class="absolute top-4 right-4 glass-card px-3 py-1 rounded-full text-sm">
+          À partir de <strong>1299€</strong>
+         </div>
+         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><button class="btn-primary px-6 py-3 rounded-full">Découvrir</button>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xl font-semibold" style="font-family: 'Playfair Display', serif;">Maldives</h3><span class="text-amber-400">⭐ 4.9</span>
+         </div>
+         <p class="text-gray-400 text-sm mb-4" style="font-family: 'Raleway', sans-serif;">Paradis tropical aux eaux cristallines</p>
+         <div class="flex items-center gap-4 text-sm text-gray-500"><span>🗓️ 7 jours</span> <span>✈️ Vol inclus</span>
+         </div>
+        </div>
+       </div>
+       <div class="destination-card rounded-2xl overflow-hidden bg-slate-800/50 group cursor-pointer">
+        <div class="relative h-64 bg-gradient-to-br from-rose-600 to-orange-700 overflow-hidden">
+         <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-24 h-24 text-white/30" fill="currentColor" viewbox="0 0 24 24">
+           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+          </svg>
+         </div>
+         <div class="absolute top-4 right-4 glass-card px-3 py-1 rounded-full text-sm">
+          À partir de <strong>899€</strong>
+         </div>
+         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><button class="btn-primary px-6 py-3 rounded-full">Découvrir</button>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xl font-semibold" style="font-family: 'Playfair Display', serif;">Japon</h3><span class="text-amber-400">⭐ 4.8</span>
+         </div>
+         <p class="text-gray-400 text-sm mb-4" style="font-family: 'Raleway', sans-serif;">Entre tradition et modernité fascinante</p>
+         <div class="flex items-center gap-4 text-sm text-gray-500"><span>🗓️ 12 jours</span> <span>✈️ Vol inclus</span>
+         </div>
+        </div>
+       </div>
+       <div class="destination-card rounded-2xl overflow-hidden bg-slate-800/50 group cursor-pointer">
+        <div class="relative h-64 bg-gradient-to-br from-emerald-600 to-teal-800 overflow-hidden">
+         <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-24 h-24 text-white/30" fill="currentColor" viewbox="0 0 24 24">
+           <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+          </svg>
+         </div>
+         <div class="absolute top-4 right-4 glass-card px-3 py-1 rounded-full text-sm">
+          À partir de <strong>1599€</strong>
+         </div>
+         <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><button class="btn-primary px-6 py-3 rounded-full">Découvrir</button>
+         </div>
+        </div>
+        <div class="p-6">
+         <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xl font-semibold" style="font-family: 'Playfair Display', serif;">Nouvelle-Zélande</h3><span class="text-amber-400">⭐ 4.9</span>
+         </div>
+         <p class="text-gray-400 text-sm mb-4" style="font-family: 'Raleway', sans-serif;">Paysages époustouflants et aventure</p>
+         <div class="flex items-center gap-4 text-sm text-gray-500"><span>🗓️ 14 jours</span> <span>✈️ Vol inclus</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- PHOTOS PAGE -->
+   <div id="photos" class="page">
+    <section class="pt-24 pb-20 px-4 bg-slate-800/50">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+       <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Galerie <span class="text-gradient">Photo</span></h2>
+       <p class="text-gray-400 text-lg" style="font-family: 'Raleway', sans-serif;">Les moments capturés par nos voyageurs</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+       <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden bg-gradient-to-br from-purple-600 to-indigo-700 aspect-square flex items-center justify-center hover:scale-[1.02] transition-transform cursor-pointer">
+        <svg class="w-32 h-32 text-white/30" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
+        </svg>
+       </div>
+       <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-cyan-500 to-blue-600 aspect-square flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+        <svg class="w-16 h-16 text-white/30" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+        </svg>
+       </div>
+       <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-amber-500 to-orange-600 aspect-square flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+        <svg class="w-16 h-16 text-white/30" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+        </svg>
+       </div>
+       <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-500 to-teal-600 aspect-square flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+        <svg class="w-16 h-16 text-white/30" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+        </svg>
+       </div>
+       <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-rose-500 to-red-600 aspect-square flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+        <svg class="w-16 h-16 text-white/30" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm-2-13h4v4h-4z" />
+        </svg>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- INFOS PAGE -->
+   <div id="infos" class="page">
+    <section class="pt-24 pb-20 px-4">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+       <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Infos <span class="text-gradient">Pratiques</span></h2>
+       <p class="text-gray-400 text-lg" style="font-family: 'Raleway', sans-serif;">Tout ce qu'il faut savoir avant de partir</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+       <div class="space-y-4">
+        <div class="glass-card rounded-xl overflow-hidden"><button class="faq-btn w-full p-6 text-left flex items-center justify-between" onclick="toggleFaq(this)"> <span class="font-semibold" style="font-family: 'Raleway', sans-serif;">Comment réserver un voyage ?</span>
+          <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg></button>
+         <div class="faq-content hidden px-6 pb-6 text-gray-400" style="font-family: 'Raleway', sans-serif;">
+          Sélectionnez votre destination, choisissez vos dates et le nombre de voyageurs, puis cliquez sur "Réserver". Un conseiller vous contactera sous 24h.
+         </div>
+        </div>
+        <div class="glass-card rounded-xl overflow-hidden"><button class="faq-btn w-full p-6 text-left flex items-center justify-between" onclick="toggleFaq(this)"> <span class="font-semibold" style="font-family: 'Raleway', sans-serif;">Quels documents sont nécessaires ?</span>
+          <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg></button>
+         <div class="faq-content hidden px-6 pb-6 text-gray-400" style="font-family: 'Raleway', sans-serif;">
+          Un passeport valide 6 mois après la date de retour. Selon la destination, un visa peut être requis. Nous vous guidons dans toutes les démarches.
+         </div>
+        </div>
+        <div class="glass-card rounded-xl overflow-hidden"><button class="faq-btn w-full p-6 text-left flex items-center justify-between" onclick="toggleFaq(this)"> <span class="font-semibold" style="font-family: 'Raleway', sans-serif;">Quelle est la politique d'annulation ?</span>
+          <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+          </svg></button>
+         <div class="faq-content hidden px-6 pb-6 text-gray-400" style="font-family: 'Raleway', sans-serif;">
+          Annulation gratuite jusqu'à 30 jours avant le départ. Au-delà, des frais peuvent s'appliquer selon les conditions de chaque voyage.
+         </div>
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-8">
+        <h3 class="text-2xl font-bold mb-8" style="font-family: 'Playfair Display', serif;">Nos chiffres clés</h3>
+        <div class="grid grid-cols-2 gap-8">
+         <div class="text-center">
+          <div class="text-4xl font-bold text-gradient mb-2">
+           50+
+          </div>
+          <p class="text-gray-400" style="font-family: 'Raleway', sans-serif;">Destinations</p>
+         </div>
+         <div class="text-center">
+          <div class="text-4xl font-bold text-gradient mb-2">
+           10K+
+          </div>
+          <p class="text-gray-400" style="font-family: 'Raleway', sans-serif;">Voyageurs heureux</p>
+         </div>
+         <div class="text-center">
+          <div class="text-4xl font-bold text-gradient mb-2">
+           15
+          </div>
+          <p class="text-gray-400" style="font-family: 'Raleway', sans-serif;">Années d'expérience</p>
+         </div>
+         <div class="text-center">
+          <div class="text-4xl font-bold text-gradient mb-2">
+           4.9
+          </div>
+          <p class="text-gray-400" style="font-family: 'Raleway', sans-serif;">Note moyenne</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- CONTACT PAGE -->
+   <div id="contact" class="page">
+    <section class="pt-24 pb-20 px-4 bg-slate-800/50">
+     <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+       <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Réservez votre <span class="text-gradient">voyage</span></h2>
+       <p class="text-gray-400 text-lg" style="font-family: 'Raleway', sans-serif;">Remplissez le formulaire et notre équipe prendra contact sous 24h</p>
+      </div>
+      <div class="glass-card rounded-2xl p-8 md:p-12">
+       <form id="contact-form" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+         <div class="form-group"><label for="name" class="form-label">Nom complet</label> <input type="text" id="name" name="name" required class="form-input" placeholder="Jean Dupont">
+          <div class="form-error" id="name-error"></div>
+         </div>
+         <div class="form-group"><label for="email" class="form-label">Email</label> <input type="email" id="email" name="email" required class="form-input" placeholder="votre@email.com">
+          <div class="form-error" id="email-error"></div>
+         </div>
+        </div>
+        <div class="form-group"><label for="phone" class="form-label">Téléphone</label> <input type="tel" id="phone" name="phone" class="form-input" placeholder="+33 6 12 34 56 78">
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+         <div class="form-group"><label for="destination" class="form-label">Destination souhaitée</label> <select id="destination" name="destination" required class="form-input"> <option value="">Sélectionnez une destination</option> <option value="maldives">Maldives - 1299€</option> <option value="japon">Japon - 899€</option> <option value="nz">Nouvelle-Zélande - 1599€</option> <option value="autre">Autre destination</option> </select>
+         </div>
+         <div class="form-group"><label for="travelers" class="form-label">Nombre de voyageurs</label> <input type="number" id="travelers" name="travelers" min="1" max="10" value="1" class="form-input">
+         </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+         <div class="form-group"><label for="departure" class="form-label">Date de départ souhaitée</label> <input type="date" id="departure" name="departure" required class="form-input">
+         </div>
+         <div class="form-group"><label for="duration" class="form-label">Durée du voyage</label> <select id="duration" name="duration" class="form-input"> <option value="">Sélectionnez une durée</option> <option value="7">7 jours</option> <option value="10">10 jours</option> <option value="14">14 jours</option> <option value="21">21 jours</option> <option value="autre">Autre</option> </select>
+         </div>
+        </div>
+        <div class="form-group"><label for="message" class="form-label">Message additionnel</label> <textarea id="message" name="message" rows="4" class="form-input resize-none" placeholder="Parlez-nous de vos attentes, préférences..."></textarea>
+        </div>
+        <div class="flex items-center gap-3"><input type="checkbox" id="terms" name="terms" required class="w-4 h-4"> <label for="terms" class="text-sm text-gray-400" style="font-family: 'Raleway', sans-serif;">J'accepte les conditions générales et la politique de confidentialité</label>
+        </div><button type="submit" class="btn-primary w-full py-4 rounded-lg text-lg font-semibold" style="font-family: 'Raleway', sans-serif;"> Envoyer ma demande </button>
+       </form>
+       <div id="form-success" class="hidden text-center py-8">
+        <div class="text-6xl mb-4">
+         ✈️
+        </div>
+        <h3 class="text-2xl font-bold mb-2" style="font-family: 'Playfair Display', serif;">Demande envoyée !</h3>
+        <p class="text-gray-400 mb-6" style="font-family: 'Raleway', sans-serif;">Nous vous répondrons dans les plus brefs délais. Merci pour votre confiance !</p><button onclick="showPage('home')" class="glass-card px-6 py-3 rounded-full hover:bg-white/20 transition-all" style="font-family: 'Raleway', sans-serif;">Retour à l'accueil</button>
+       </div>
+      </div>
+     </div>
+    </section>
+   </div><!-- Footer -->
+   <footer class="py-12 px-4 border-t border-slate-700/50">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center gap-2 mb-4">
+        <svg class="w-8 h-8 text-indigo-500" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+        </svg><span class="font-bold text-xl" style="font-family: 'Playfair Display', serif;">Voyage Monde</span>
+       </div>
+       <p class="text-gray-400 text-sm" style="font-family: 'Raleway', sans-serif;">Votre partenaire pour des voyages inoubliables à travers le monde.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4" style="font-family: 'Raleway', sans-serif;">Navigation</h4>
+       <ul class="space-y-2 text-gray-400 text-sm" style="font-family: 'Raleway', sans-serif;">
+        <li><a href="javascript:void(0)" onclick="showPage('home')" class="hover:text-white transition-colors">Accueil</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('destinations')" class="hover:text-white transition-colors">Destinations</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('infos')" class="hover:text-white transition-colors">Infos pratiques</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('contact')" class="hover:text-white transition-colors">Contact</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4" style="font-family: 'Raleway', sans-serif;">Destinations</h4>
+       <ul class="space-y-2 text-gray-400 text-sm" style="font-family: 'Raleway', sans-serif;">
+        <li><a href="javascript:void(0)" onclick="showPage('destinations')" class="hover:text-white transition-colors">Asie</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('destinations')" class="hover:text-white transition-colors">Europe</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('destinations')" class="hover:text-white transition-colors">Océanie</a></li>
+        <li><a href="javascript:void(0)" onclick="showPage('destinations')" class="hover:text-white transition-colors">Amériques</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold mb-4" style="font-family: 'Raleway', sans-serif;">Suivez-nous</h4>
+       <div class="flex gap-4"><a href="#" target="_blank" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-white/20 transition-colors">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+         </svg></a> <a href="#" target="_blank" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-white/20 transition-colors">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a href="#" target="_blank" class="w-10 h-10 rounded-full glass-card flex items-center justify-center hover:bg-white/20 transition-colors">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417a9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-slate-700/50 pt-8 text-center text-gray-400 text-sm" style="font-family: 'Raleway', sans-serif;">
+      <p>© 2024 Voyage Monde. Tous droits réservés. Fait avec ❤️ pour les voyageurs</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      hero_title: "Vivez votre voyage de rêve à travers le monde",
+      hero_subtitle: "Voyager transforme, révèle, et parfois même redéfinit qui nous sommes. Embarquez avec nous dans cette aventure où chaque destination promet une histoire nouvelle.",
+      destinations_title: "Nos Destinations Phares"
+    };
+
+    let config = { ...defaultConfig };
+
+    function showPage(pageName) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById(pageName).classList.add('active');
+      document.getElementById('mobile-menu').classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('svg');
+      content.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      let isValid = true;
+      document.querySelectorAll('.form-error').forEach(el => el.textContent = '');
+
+      const name = document.getElementById('name').value.trim();
+      if (!name) {
+        document.getElementById('name-error').textContent = 'Le nom est requis';
+        isValid = false;
+      }
+
+      const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email || !emailRegex.test(email)) {
+        document.getElementById('email-error').textContent = 'Email invalide';
+        isValid = false;
+      }
+
+      if (!isValid) return;
+
+      contactForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+      
+      setTimeout(() => {
+        contactForm.classList.remove('hidden');
+        formSuccess.classList.add('hidden');
+        contactForm.reset();
+      }, 4000);
+    });
+
+    async function onConfigChange(newConfig) {
+      config = { ...config, ...newConfig };
+      
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) {
+        const titleParts = (config.hero_title || defaultConfig.hero_title).split(' ');
+        const midPoint = Math.floor(titleParts.length / 2);
+        heroTitle.innerHTML = `${titleParts.slice(0, midPoint).join(' ')}<br><span class="text-gradient">${titleParts.slice(midPoint, midPoint + 3).join(' ')}</span><br>${titleParts.slice(midPoint + 3).join(' ')}`;
+      }
+      
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      if (heroSubtitle) {
+        heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      }
+      
+      const destinationsTitle = document.getElementById('destinations-title');
+      if (destinationsTitle) {
+        const title = config.destinations_title || defaultConfig.destinations_title;
+        const words = title.split(' ');
+        const lastWord = words.pop();
+        destinationsTitle.innerHTML = `${words.join(' ')} <span class="text-gradient">${lastWord}</span>`;
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["destinations_title", config.destinations_title || defaultConfig.destinations_title]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d9a888cf2cf9e9e',t:'MTc3MzA2NDA2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
